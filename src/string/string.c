@@ -104,8 +104,7 @@ int strcmp(const char *str1, const char *str2)
 			return 1;
 		}
 	}
-
-	// check if both ended
+	
 	// case str1 ended first and str2 still have at least one character
 	if (str1[index] == '\0' && str2[index] != '\0') {
 		return -1;
