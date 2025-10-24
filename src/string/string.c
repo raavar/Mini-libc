@@ -200,6 +200,36 @@ char *strrchr(const char *str, int c)
 char *strstr(const char *haystack, const char *needle)
 {
 	/* TODO: Implement strstr(). */
+
+	// iterate each character of haystack
+	for (int haystack_index = 0; haystack[haystack_index] != '\0'; haystack_index++) {
+		// declare a variable if we found the needle
+		int needle_found = 1;
+
+		// iterate each character of needle
+		for (int needle_index = 0; needle[needle_index] != '\0'; needle_index++) {
+			// check if the corespondent character in haystack exists
+			if (haystack[haystack_index + needle_index] != '\0') {
+				// check if the characters aren't equal
+				if (haystack[haystack_index + needle_index] != needle[needle_index]) {
+					// bad luck, we didn't find the needle
+					needle_found = 0;
+					break;
+				}
+			} else {
+				// haystack doesn't have enough characters to match needle anymore
+				needle_found = 0;
+				break;
+			}
+		}
+
+		// if we found the needle, return the address of the first occurrence
+		if (needle_found) {
+			return (char *)(haystack + haystack_index);
+		}
+	}
+
+	// return NULL in case we didn't find the needle
 	return NULL;
 }
 
