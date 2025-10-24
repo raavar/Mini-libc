@@ -104,7 +104,7 @@ int strcmp(const char *str1, const char *str2)
 			return 1;
 		}
 	}
-	
+
 	// case str1 ended first and str2 still have at least one character
 	if (str1[index] == '\0' && str2[index] != '\0') {
 		return -1;
@@ -122,7 +122,32 @@ int strcmp(const char *str1, const char *str2)
 int strncmp(const char *str1, const char *str2, size_t len)
 {
 	/* TODO: Implement strncmp(). */
-	return -1;
+
+	// declare a position index
+	int index = 0;
+
+	// iterate each character of str1 and str2, but no more than len characters
+	for (; str1[index] != '\0' && str2[index] != '\0' && index < len; index++) {
+		// check the characters at current index
+		if (str1[index] < str2[index]) {
+			return -1;
+		} else if (str1[index] > str2[index]) {
+			return 1;
+		}
+	}
+
+	// case str1 ended first and str2 still have at least one character and we haven't reached len characters
+	if (str1[index] == '\0' && str2[index] != '\0' && index < len) {
+		return -1;
+	}
+
+	// case str2 ended first and str1 still have at least one character and we haven't reached len characters
+	if (str1[index] != '\0' && str2[index] == '\0' && index < len) {
+		return 1;
+	}
+
+	// case if we reached len characters and both are equal until this point or both are equal and have less or equal to len characters
+	return 0;
 }
 
 size_t strlen(const char *str)
