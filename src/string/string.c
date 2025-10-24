@@ -68,6 +68,23 @@ char *strcat(char *destination, const char *source)
 char *strncat(char *destination, const char *source, size_t len)
 {
 	/* TODO: Implement strncat(). */
+
+	// declare a position index
+	int index = 0;
+
+	// move the index to the end of destination
+	while (destination[index] != '\0') {
+		index++;
+	}
+
+	// copy no more than len characters from source to destination
+	for (int source_index = 0; source[source_index] != '\0' && source_index < len; source_index++, index++) {
+		destination[index] = source[source_index];
+	}
+
+	// put null at the end of destination
+	destination[index] = '\0';
+	
 	return destination;
 }
 
