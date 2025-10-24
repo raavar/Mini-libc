@@ -163,6 +163,17 @@ size_t strlen(const char *str)
 char *strchr(const char *str, int c)
 {
 	/* TODO: Implement strchr(). */
+
+	// iterate each character of str
+	for (int index = 0; str[index] != '\0'; index++) {
+		// check if we found the character c
+		if (str[index] == (char)c) {
+			// return the address of the first found character
+			return (char *)(str + index);
+		}
+	}
+
+	// case if we didn't find the character c
 	return NULL;
 }
 
