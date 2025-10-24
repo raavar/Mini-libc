@@ -339,5 +339,15 @@ int memcmp(const void *ptr1, const void *ptr2, size_t num)
 void *memset(void *source, int value, size_t num)
 {
 	/* TODO: Implement memset(). */
+
+	// cast to char pointer
+	char *src = (char *)source;
+
+	// set num bytes to value
+	for (int count = 0; count < num; count++) {
+		src[count] = (char)value;
+	}
+
+	// return the source pointer
 	return source;
 }
