@@ -84,14 +84,40 @@ char *strncat(char *destination, const char *source, size_t len)
 
 	// put null at the end of destination
 	destination[index] = '\0';
-	
+
 	return destination;
 }
 
 int strcmp(const char *str1, const char *str2)
 {
 	/* TODO: Implement strcmp(). */
-	return -1;
+
+	// declare a position index
+	int index = 0;
+
+	// iterate each character of str1 and str2
+	for (; str1[index] != '\0' && str2[index] != '\0'; index++) {
+		// check the characters at current index
+		if (str1[index] < str2[index]) {
+			return -1;
+		} else if (str1[index] > str2[index]) {
+			return 1;
+		}
+	}
+
+	// check if both ended
+	// case str1 ended first and str2 still have at least one character
+	if (str1[index] == '\0' && str2[index] != '\0') {
+		return -1;
+	}
+
+	// case str2 ended first and str1 still have at least one character
+	if (str1[index] != '\0' && str2[index] == '\0') {
+		return 1;
+	}
+
+	// case if both ended and are equal
+	return 0;
 }
 
 int strncmp(const char *str1, const char *str2, size_t len)
