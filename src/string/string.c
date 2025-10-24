@@ -180,7 +180,21 @@ char *strchr(const char *str, int c)
 char *strrchr(const char *str, int c)
 {
 	/* TODO: Implement strrchr(). */
-	return NULL;
+
+	// declare a pointer to store the address of the last found character
+	char *last_found = NULL;
+
+	// iterate each character of str
+	for (int index = 0; str[index] != '\0'; index++) {
+		// check if we found the character c
+		if (str[index] == (char)c) {
+			// store the current address of the found character
+			last_found = (char *)(str + index);
+		}
+	}
+
+	// return the address of the last found character or NULL if not found
+	return last_found;
 }
 
 char *strstr(const char *haystack, const char *needle)
