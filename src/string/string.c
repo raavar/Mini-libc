@@ -5,6 +5,19 @@
 char *strcpy(char *destination, const char *source)
 {
 	/* TODO: Implement strcpy(). */
+
+	// declare a position index that exists after the for
+	int position = 0;
+
+	// iterating source char vector
+	for (; source[position] != '\0'; position++) {
+		// copy each character to corespondent position
+		destination[position] = source[position];
+	}
+
+	// put null at the end of destination
+	destination[position] = '\0';
+
 	return destination;
 }
 
