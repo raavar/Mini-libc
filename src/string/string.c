@@ -236,7 +236,40 @@ char *strstr(const char *haystack, const char *needle)
 char *strrstr(const char *haystack, const char *needle)
 {
 	/* TODO: Implement strrstr(). */
-	return NULL;
+
+	// declare a pointer to store the address of the last found needle
+	char *last_found = NULL;
+	
+	// iterate each character of haystack
+	for (int haystack_index = 0; haystack[haystack_index] != '\0'; haystack_index++) {
+		// declare a variable if we found the needle
+		int needle_found = 1;
+
+		// iterate each character of needle
+		for (int needle_index = 0; needle[needle_index] != '\0'; needle_index++) {
+			// check if the corespondent character in haystack exists
+			if (haystack[haystack_index + needle_index] != '\0') {
+				// check if the characters aren't equal
+				if (haystack[haystack_index + needle_index] != needle[needle_index]) {
+					// bad luck, we didn't find the needle
+					needle_found = 0;
+					break;
+				}
+			} else {
+				// haystack doesn't have enough characters to match needle anymore
+				needle_found = 0;
+				break;
+			}
+		}
+
+		// store the current address of the found needle
+		if (needle_found) {
+			last_found = (char *)(haystack + haystack_index);
+		}
+	}
+
+	// return the address of the last found needle or NULL if not found
+	return last_found;
 }
 
 void *memcpy(void *destination, const void *source, size_t num)
