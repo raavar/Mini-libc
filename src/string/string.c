@@ -292,6 +292,25 @@ void *memcpy(void *destination, const void *source, size_t num)
 void *memmove(void *destination, const void *source, size_t num)
 {
 	/* TODO: Implement memmove(). */
+
+	// cast to char pointers
+	char *dest = (char *)destination;
+	const char *src = (const char *)source;
+
+	// check if the destination is before source
+	if (dest < src) {
+		// normal copy from beginning to end
+		for (int count = 0; count < num; count++) {
+			dest[count] = src[count];
+		}
+	} else if (dest > src) {
+		// copy from end to beginning to avoid overlap issues
+		for (int count = num; count > 0; count--) {
+			dest[count - 1] = src[count - 1];
+		}
+	}
+
+	// return the destination pointer
 	return destination;
 }
 
