@@ -276,9 +276,9 @@ void *memcpy(void *destination, const void *source, size_t num)
 {
 	/* TODO: Implement memcpy(). */
 
-	// cast to char pointers
-	char *dest = (char *)destination;
-	const char *src = (const char *)source;
+	// cast to unsigned char pointers
+	unsigned char *dest = (unsigned char *)destination;
+	const unsigned char *src = (const unsigned char *)source;
 
 	// copy num bytes from source to destination
 	for (int count = 0; count < num; count++) {
@@ -293,9 +293,9 @@ void *memmove(void *destination, const void *source, size_t num)
 {
 	/* TODO: Implement memmove(). */
 
-	// cast to char pointers
-	char *dest = (char *)destination;
-	const char *src = (const char *)source;
+	// cast to unsigned char pointers
+	unsigned char *dest = (unsigned char *)destination;
+	const unsigned char *src = (const unsigned char *)source;
 
 	// check if the destination is before source
 	if (dest < src) {
@@ -317,10 +317,10 @@ void *memmove(void *destination, const void *source, size_t num)
 int memcmp(const void *ptr1, const void *ptr2, size_t num)
 {
 	/* TODO: Implement memcmp(). */
-	
-	// cast to char pointers
-	const char *p1 = (const char *)ptr1;
-	const char *p2 = (const char *)ptr2;
+
+	// cast to const unsigned char pointers
+	const unsigned char *p1 = (const unsigned char *)ptr1;
+	const unsigned char *p2 = (const unsigned char *)ptr2;
 
 	// iterate through num elements
 	for (int count = 0; count < num; count++) {
@@ -340,12 +340,12 @@ void *memset(void *source, int value, size_t num)
 {
 	/* TODO: Implement memset(). */
 
-	// cast to char pointer
-	char *src = (char *)source;
+	// cast to unsigned char pointer
+	unsigned char *src = (unsigned char *)source;
 
 	// set num bytes to value
 	for (int count = 0; count < num; count++) {
-		src[count] = (char)value;
+		src[count] = (unsigned char)value;
 	}
 
 	// return the source pointer
