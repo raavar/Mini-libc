@@ -317,7 +317,23 @@ void *memmove(void *destination, const void *source, size_t num)
 int memcmp(const void *ptr1, const void *ptr2, size_t num)
 {
 	/* TODO: Implement memcmp(). */
-	return -1;
+	
+	// cast to char pointers
+	const char *p1 = (const char *)ptr1;
+	const char *p2 = (const char *)ptr2;
+
+	// iterate through num elements
+	for (int count = 0; count < num; count++) {
+		// check the elements at current index
+		if (p1[count] < p2[count]) {
+			return -1;
+		} else if (p1[count] > p2[count]) {
+			return 1;
+		}
+	}
+
+	// case if both are equal for num elements
+	return 0;
 }
 
 void *memset(void *source, int value, size_t num)
