@@ -275,6 +275,17 @@ char *strrstr(const char *haystack, const char *needle)
 void *memcpy(void *destination, const void *source, size_t num)
 {
 	/* TODO: Implement memcpy(). */
+
+	// cast to char pointers
+	char *dest = (char *)destination;
+	const char *src = (const char *)source;
+
+	// copy num bytes from source to destination
+	for (int count = 0; count < num; count++) {
+		dest[count] = src[count];
+	}
+
+	// return the destination pointer
 	return destination;
 }
 
