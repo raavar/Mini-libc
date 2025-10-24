@@ -24,6 +24,21 @@ char *strcpy(char *destination, const char *source)
 char *strncpy(char *destination, const char *source, size_t len)
 {
 	/* TODO: Implement strncpy(). */
+
+	// declare a position index that exists after the for
+	int position = 0;
+
+	// iterating source char vector
+	for(; source[position] != '\0' && position < len; position++) {
+		// copy each character to corespondent position
+		destination[position] = source[position];
+	}
+
+	// padding with null
+	for (; position < len; position++) {
+		destination[position] = '\0';
+	}
+
 	return destination;
 }
 
