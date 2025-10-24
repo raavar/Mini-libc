@@ -7,7 +7,7 @@ char *strcpy(char *destination, const char *source)
 	/* TODO: Implement strcpy(). */
 
 	// declare a position index that exists after the for
-	int position = 0;
+	size_t position = 0;
 
 	// iterating source char vector
 	for (; source[position] != '\0'; position++) {
@@ -26,7 +26,7 @@ char *strncpy(char *destination, const char *source, size_t len)
 	/* TODO: Implement strncpy(). */
 
 	// declare a position index that exists after the for
-	int position = 0;
+	size_t position = 0;
 
 	// iterating source char vector
 	for(; source[position] != '\0' && position < len; position++) {
@@ -47,7 +47,7 @@ char *strcat(char *destination, const char *source)
 	/* TODO: Implement strcat(). */
 
 	// declare a position index
-	int index = 0;
+	size_t index = 0;
 
 	// move the index to the end of destination
 	while (destination[index] != '\0') {
@@ -55,7 +55,7 @@ char *strcat(char *destination, const char *source)
 	}
 
 	// copy each character of source to destination
-	for (int source_index = 0; source[source_index] != '\0'; source_index++, index++) {
+	for (size_t source_index = 0; source[source_index] != '\0'; source_index++, index++) {
 		destination[index] = source[source_index];
 	}
 
@@ -70,7 +70,7 @@ char *strncat(char *destination, const char *source, size_t len)
 	/* TODO: Implement strncat(). */
 
 	// declare a position index
-	int index = 0;
+	size_t index = 0;
 
 	// move the index to the end of destination
 	while (destination[index] != '\0') {
@@ -78,7 +78,7 @@ char *strncat(char *destination, const char *source, size_t len)
 	}
 
 	// copy no more than len characters from source to destination
-	for (int source_index = 0; source[source_index] != '\0' && source_index < len; source_index++, index++) {
+	for (size_t source_index = 0; source[source_index] != '\0' && source_index < len; source_index++, index++) {
 		destination[index] = source[source_index];
 	}
 
@@ -93,7 +93,7 @@ int strcmp(const char *str1, const char *str2)
 	/* TODO: Implement strcmp(). */
 
 	// declare a position index
-	int index = 0;
+	size_t index = 0;
 
 	// iterate each character of str1 and str2
 	for (; str1[index] != '\0' && str2[index] != '\0'; index++) {
@@ -124,7 +124,7 @@ int strncmp(const char *str1, const char *str2, size_t len)
 	/* TODO: Implement strncmp(). */
 
 	// declare a position index
-	int index = 0;
+	size_t index = 0;
 
 	// iterate each character of str1 and str2, but no more than len characters
 	for (; str1[index] != '\0' && str2[index] != '\0' && index < len; index++) {
@@ -165,7 +165,7 @@ char *strchr(const char *str, int c)
 	/* TODO: Implement strchr(). */
 
 	// iterate each character of str
-	for (int index = 0; str[index] != '\0'; index++) {
+	for (size_t index = 0; str[index] != '\0'; index++) {
 		// check if we found the character c
 		if (str[index] == (char)c) {
 			// return the address of the first found character
@@ -185,7 +185,7 @@ char *strrchr(const char *str, int c)
 	char *last_found = NULL;
 
 	// iterate each character of str
-	for (int index = 0; str[index] != '\0'; index++) {
+	for (size_t index = 0; str[index] != '\0'; index++) {
 		// check if we found the character c
 		if (str[index] == (char)c) {
 			// store the current address of the found character
@@ -202,12 +202,12 @@ char *strstr(const char *haystack, const char *needle)
 	/* TODO: Implement strstr(). */
 
 	// iterate each character of haystack
-	for (int haystack_index = 0; haystack[haystack_index] != '\0'; haystack_index++) {
+	for (size_t haystack_index = 0; haystack[haystack_index] != '\0'; haystack_index++) {
 		// declare a variable if we found the needle
 		int needle_found = 1;
 
 		// iterate each character of needle
-		for (int needle_index = 0; needle[needle_index] != '\0'; needle_index++) {
+		for (size_t needle_index = 0; needle[needle_index] != '\0'; needle_index++) {
 			// check if the corespondent character in haystack exists
 			if (haystack[haystack_index + needle_index] != '\0') {
 				// check if the characters aren't equal
@@ -241,12 +241,12 @@ char *strrstr(const char *haystack, const char *needle)
 	char *last_found = NULL;
 	
 	// iterate each character of haystack
-	for (int haystack_index = 0; haystack[haystack_index] != '\0'; haystack_index++) {
+	for (size_t haystack_index = 0; haystack[haystack_index] != '\0'; haystack_index++) {
 		// declare a variable if we found the needle
 		int needle_found = 1;
 
 		// iterate each character of needle
-		for (int needle_index = 0; needle[needle_index] != '\0'; needle_index++) {
+		for (size_t needle_index = 0; needle[needle_index] != '\0'; needle_index++) {
 			// check if the corespondent character in haystack exists
 			if (haystack[haystack_index + needle_index] != '\0') {
 				// check if the characters aren't equal
@@ -281,7 +281,7 @@ void *memcpy(void *destination, const void *source, size_t num)
 	const unsigned char *src = (const unsigned char *)source;
 
 	// copy num bytes from source to destination
-	for (int count = 0; count < num; count++) {
+	for (size_t count = 0; count < num; count++) {
 		dest[count] = src[count];
 	}
 
@@ -300,12 +300,12 @@ void *memmove(void *destination, const void *source, size_t num)
 	// check if the destination is before source
 	if (dest < src) {
 		// normal copy from beginning to end
-		for (int count = 0; count < num; count++) {
+		for (size_t count = 0; count < num; count++) {
 			dest[count] = src[count];
 		}
 	} else if (dest > src) {
 		// copy from end to beginning to avoid overlap issues
-		for (int count = num; count > 0; count--) {
+		for (size_t count = num; count > 0; count--) {
 			dest[count - 1] = src[count - 1];
 		}
 	}
@@ -323,7 +323,7 @@ int memcmp(const void *ptr1, const void *ptr2, size_t num)
 	const unsigned char *p2 = (const unsigned char *)ptr2;
 
 	// iterate through num elements
-	for (int count = 0; count < num; count++) {
+	for (size_t count = 0; count < num; count++) {
 		// check the elements at current index
 		if (p1[count] < p2[count]) {
 			return -1;
@@ -344,7 +344,7 @@ void *memset(void *source, int value, size_t num)
 	unsigned char *src = (unsigned char *)source;
 
 	// set num bytes to value
-	for (int count = 0; count < num; count++) {
+	for (size_t count = 0; count < num; count++) {
 		src[count] = (unsigned char)value;
 	}
 
