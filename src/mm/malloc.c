@@ -74,7 +74,35 @@ void free(void *ptr)
 void *realloc(void *ptr, size_t size)
 {
 	/* TODO: Implement realloc(). */
-	return NULL;
+
+	// Search the ptr in the mem_list
+	struct mem_list *item_node = mem_list_find(ptr);
+
+	// If not found, call malloc to allocate memory
+	if (item_node == NULL) {
+		return malloc(size);
+	}
+
+	// Call mremap to resize the memory block
+	void *new_pointer = mremap(item_node->start, item_node->len, size, MREMAP_MAYMOVE);
+
+	// Check if mremap failed and return NULL if failed
+	if (new_pointer == MAP_FAILED) {
+		return NULL;
+	}
+
+	// Remove the old pointer from the mem_list
+	mem_list_del(ptr);
+
+	// Add the new pointer with the new size to the mem_list
+	if (mem_list_add(new_pointer, size) != 0) {
+		// If adding to mem_list failed, unmap memory and return NULL
+		munmap(new_pointer, size);
+		return NULL;
+	}
+
+	// Return the new pointer
+	return new_pointer;
 }
 
 void *reallocarray(void *ptr, size_t nmemb, size_t size)
