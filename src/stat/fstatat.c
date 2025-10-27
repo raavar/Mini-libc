@@ -43,11 +43,17 @@ struct statx {
 int fstatat_statx(int fd, const char *restrict path, struct stat *restrict st, int flag)
 {
 	/* TODO: Implement fstatat_statx(). Use statx and makedev above. */
+
+	// It says in the forum that we don't need to implement this function.
+
 	return -1;
 }
 
 int fstatat(int fd, const char *restrict path, struct stat *restrict st, int flag)
 {
 	/* TODO: Implement fstatat(). Use fstatat_statx(). */
+
+	// It says in the forum that we don't need to implement this function.
+	
 	return -1;
 }
