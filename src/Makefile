@@ -17,6 +17,7 @@ SRCS = syscall.c \
        crt/__libc_start_main.c
 
 # TODO: Add sleep.c and puts.c dependency.
+SRCS += io/puts.c
 
 OBJS = $(patsubst %.c,%.o,$(SRCS))
 
