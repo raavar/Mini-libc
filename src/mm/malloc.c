@@ -55,6 +55,20 @@ void *calloc(size_t nmemb, size_t size)
 void free(void *ptr)
 {
 	/* TODO: Implement free(). */
+
+	// Search the ptr in the mem_list
+	struct mem_list *item_node = mem_list_find(ptr);
+
+	// If not found, do nothing and return
+	if (item_node == NULL) {
+		return;
+	}
+
+	// Call munmap to free the memory
+	munmap(item_node->start, item_node->len);
+
+	// Remove the item from the mem_list
+	mem_list_del(ptr);
 }
 
 void *realloc(void *ptr, size_t size)
