@@ -19,7 +19,8 @@ SRCS = syscall.c \
 # TODO: Add nanosleep.c, sleep.c and puts.c dependency.
 
 SRCS += io/puts.c \
-       process/nanosleep.c
+       process/nanosleep.c \
+       process/sleep.c
 
 OBJS = $(patsubst %.c,%.o,$(SRCS))
 
