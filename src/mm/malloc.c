@@ -10,7 +10,24 @@
 void *malloc(size_t size)
 {
 	/* TODO: Implement malloc(). */
-	return NULL;
+
+	// Call mmap to allocate memory
+	void *pointer = mmap(NULL, size, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+
+	// Check if mmap failed
+	if (pointer == MAP_FAILED) {
+		return NULL;
+	}
+
+	// Add the allocated memory to the mem_list
+	if (mem_list_add(pointer, size) != 0) {
+		// If adding to mem_list failed, unmap memory and return NULL
+		munmap(pointer, size);
+		return NULL;
+	}
+
+	// Return the pointer to the allocated memory
+	return pointer;
 }
 
 void *calloc(size_t nmemb, size_t size)
