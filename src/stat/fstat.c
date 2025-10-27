@@ -7,5 +7,19 @@
 int fstat(int fd, struct stat *st)
 {
 	/* TODO: Implement fstat(). */
-	return -1;
+
+	// Cast everything to long to match syscall() wrapper signature and call syscall() wrapper
+	long result = syscall(__NR_fstat, (long)fd, (long)st);
+
+	// Check if there was an error
+	if (result < 0) {
+		// Set errno variable
+		errno = -result;
+
+		// Return -1 to indicate error
+		return -1;
+	}
+
+	// Return 0 to indicate success
+	return 0;
 }
