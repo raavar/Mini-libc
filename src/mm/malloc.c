@@ -108,5 +108,13 @@ void *realloc(void *ptr, size_t size)
 void *reallocarray(void *ptr, size_t nmemb, size_t size)
 {
 	/* TODO: Implement reallocarray(). */
-	return NULL;
+
+	// Calculate the total size
+	size_t total_size = nmemb * size;
+
+	// Call realloc to resize the memory block
+	void *new_pointer = realloc(ptr, total_size);
+
+	// Return the new pointer or NULL if realloc failed
+	return new_pointer;
 }
