@@ -13,10 +13,10 @@ int truncate(const char *path, off_t length)
 
 	// Check if there was an error
 	if (result < 0) {
-		// set errno variable
+		// Set errno variable
 		errno = -result;
 
-		// return -1 to indicate error
+		// Return -1 to indicate error
 		return -1;
 	}
 

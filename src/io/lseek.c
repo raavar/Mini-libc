@@ -16,7 +16,7 @@ off_t lseek(int fd, off_t offset, int whence)
 		// Set errno variable
 		errno = -result;
 
-		// return -1 to indicate error
+		// Return -1 to indicate error
 		return -1;
 	}
 

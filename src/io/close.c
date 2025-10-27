@@ -17,7 +17,7 @@ int close(int fd)
 		// Set errno variable
 		errno = -result;
 
-		// return -1 to indicate error
+		// Return -1 to indicate error
 		return -1;
 	}
 

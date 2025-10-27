@@ -35,7 +35,7 @@ int open(const char *filename, int flags, ...)
 		// Set errno variable
 		errno = -result;
 
-		// return -1 to indicate error
+		// Return -1 to indicate error
 		return -1;
 	}
 
