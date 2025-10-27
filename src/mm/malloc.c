@@ -33,7 +33,23 @@ void *malloc(size_t size)
 void *calloc(size_t nmemb, size_t size)
 {
 	/* TODO: Implement calloc(). */
-	return NULL;
+
+	// Calculate the total size
+	size_t total_size = nmemb * size;
+
+	// Call malloc to allocate memory
+	void *pointer = malloc(total_size);
+
+	// Check if malloc failed and return NULL if failed
+	if (pointer == NULL) {
+		return NULL;
+	}
+
+	// Initialize allocated memory to zero
+	memset(pointer, 0, total_size);
+
+	// Return the pointer to the allocated and initialized with zero memory
+	return pointer;
 }
 
 void free(void *ptr)
