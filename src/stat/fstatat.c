@@ -46,6 +46,12 @@ int fstatat_statx(int fd, const char *restrict path, struct stat *restrict st, i
 
 	// It says in the forum that we don't need to implement this function.
 
+	// Cast to void to avoid unused parameter warnings
+	(void)fd;
+	(void)path;
+	(void)st;
+	(void)flag;
+
 	return -1;
 }
 
@@ -54,6 +60,12 @@ int fstatat(int fd, const char *restrict path, struct stat *restrict st, int fla
 	/* TODO: Implement fstatat(). Use fstatat_statx(). */
 
 	// It says in the forum that we don't need to implement this function.
-	
+
+	// Cast to void to avoid unused parameter warnings
+	(void)fd;
+	(void)path;
+	(void)st;
+	(void)flag;
+
 	return -1;
 }

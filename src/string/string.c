@@ -146,7 +146,8 @@ int strncmp(const char *str1, const char *str2, size_t len)
 		return 1;
 	}
 
-	// case if we reached len characters and both are equal until this point or both are equal and have less or equal to len characters
+	// case if we reached len characters and both are equal until this point
+	// or both are equal and have less or equal to len characters
 	return 0;
 }
 
@@ -239,7 +240,7 @@ char *strrstr(const char *haystack, const char *needle)
 
 	// declare a pointer to store the address of the last found needle
 	char *last_found = NULL;
-	
+
 	// iterate each character of haystack
 	for (size_t haystack_index = 0; haystack[haystack_index] != '\0'; haystack_index++) {
 		// declare a variable if we found the needle

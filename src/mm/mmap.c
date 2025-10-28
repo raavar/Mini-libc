@@ -39,7 +39,7 @@ void *mremap(void *old_address, size_t old_size, size_t new_size, int flags)
 		// Return MAP_FAILED to indicate error
 		return MAP_FAILED;
 	}
-	
+
 	// Cast to void* and return the address of the remapped area
 	return (void *)result;
 }
