@@ -9,6 +9,14 @@ extern "C" {
 
 /* TODO: Add puts() declaration. */
 
+#define STDIN 0
+#define STDOUT 1
+#define STDERR 2
+
+#define EOF -1
+
+int puts(const char *str);
+
 #ifdef __cplusplus
 }
 #endif
